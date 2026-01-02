@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="sr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="author" name="Lazar Momirov">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Statistika</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <h1>=== Statistika ===</h1>
+
+    <h2>Prosecna cena po kategoriji</h2>
+    {% if prosecne_cene %}
+    <table border="1" cellpadding="8">
+        <tr>
+            <th>Kategorija</th>
+            <th>Prosecna cena</th>
+        </tr>
+
+        {% for red in prosecne_cene %}
+        <tr>
+            <td>{{ red.kategorija}}</td>
+            <td>{{ red.prosecne_cene}}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    {% else %}
+    <p>NEMA PODATAKA!</p>
+    {% endif %}
+
+    <h2>Broj knjiga po kategoriji</h2>
+    {% if broj_knjiga %}
+    <table border="1" cellpadding="8">
+        <tr>
+            <th>Kategorija</th>
+            <th>Broj knjiga</th>
+        </tr>
+
+        {% for broj in broj_knjiga %}
+        <tr>
+            <td>{{ broj.kategorija }}</td>
+            <td>{{ broj.broj_knjiga }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    {% else %}
+    <p>NEMA PODATAKA!</p>
+    {% endif %}
+
+    <h2>Najbolje ocenjena knjiga</h2>
+    {% if najbolja %}
+    <table>
+        <tr>
+            <th>Naslov</th>
+            <th>Autor</th>
+            <th>Cena</th>
+            <th>Ocena</th>
+            <th>Kategorija</th>
+        </tr>
+
+        <tr>
+            <td>{{ najbolja.naslov }}</td>
+            <td>{{ najbolja.autor }}</td>
+            <td>{{ najbolja.cena }}</td>
+            <td>{{ najbolja.ocena }}</td>
+            <td>{{ najbolja.kategorija }}</td>
+        </tr>
+    </table>
+    {% else %}
+    <p>NEMA PODATAKA</p>
+    {% endif %}
+
+
+</body>
+
+</html>

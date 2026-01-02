@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" author="Momirov Lazar">
+    <title>=== {{ naslov }} ===</title>
+</head>
+
+<body>
+    <h1>{{ naslov }}</h1>
+
+    <table border="1" cellpadding="8">
+        <tr>
+            <th>Naslov</th>
+            <th>Autor</th>
+            <th>Cena</th>
+            <th>Ocena</th>
+            <th>Kategorija</th>
+        </tr>
+
+        {% for knjiga in knjige %}
+        <tr>
+            <td>{{ knjiga.naslov }}</td>
+            <td>{{ knjiga.autor }}</td>
+            <td>{{ knjiga.cena }}</td>
+            <td>{{ knjiga.ocena }}</td>
+            <td>{{ knjiga.kategorija }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <br>
+
+    <a href="/">⬅ Nazad</a>
+</body>
+
+</html>
